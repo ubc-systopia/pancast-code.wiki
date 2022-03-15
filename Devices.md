@@ -35,3 +35,11 @@ section              size        addr
 Total             3825808
 ```
 Minimum heap and stack size can be modified in [`dongle/config/sl_memory_config.h`](https://github.com/ubc-systopia/pancast-code/blob/main/dongle/config/sl_memory_config.h)
+
+## Beacon - Silicon Labs EFR32BG22 Starter Kit
+
+### Broadcast Channel Mapping
+
+ Devices can use Adaptive Frequency Hopping to minimize interference; if enabled, the advertiser will hop between advertising channels to minimize interference. The Silabs SDK provides an API to allow broadcasting on a subset of the 37 available BLE data channels. We can use this to classify a minimum of 2 channels per beacon, to split our risk broadcast by region. Ie. risk notification data from Region 1 is broadcast on channels 1 & 2, risk notification data from Region 2 is broadcast on channels 3 & 4, etc. and dongles can choose which frequencies to tune into. \\
+To map the data channels use: [`sl_bt_gap_set_data_channel_classification()`](https://docs.silabs.com/bluetooth/latest/a00038#gae1ee4d45283563a12394f5261e45f952)
+To map the advertising channels use: [`sl_bt_advertiser_set_channel_map()`](https://docs.silabs.com/bluetooth/latest/a00039#ga8d317e36f0b004bdbda849ae7237aa4c)
