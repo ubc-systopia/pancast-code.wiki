@@ -34,7 +34,8 @@ section              size        addr
 .stabstr               60           0
 Total             3825808
 ```
-Minimum heap and stack size can be modified in [`dongle/config/sl_memory_config.h`](https://github.com/ubc-systopia/pancast-code/blob/main/dongle/config/sl_memory_config.h)
+Minimum heap and stack size can be modified in [`dongle/config/sl_memory_config.h`](https://github.com/ubc-systopia/pancast-code/blob/main/dongle/config/sl_memory_config.h) 
+NVM region size is set in [`dongle/config/nvm3_default_config.h`](https://github.com/ubc-systopia/pancast-code/blob/main/dongle/config/nvm3_default_config.h) (minimum of three pages). More information about NVM [here](https://docs.silabs.com/bluetooth/3.1/group-sl-bt-nvm).
 
 ## Beacon - Silicon Labs EFR32BG22 Starter Kit
 
